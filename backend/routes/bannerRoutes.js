@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const {checkLogin, checkRole } = require('../middlewares/authMiddleware');
+const bannerController = require('../controllers/bannerController');
+const uploadBanner = require('../middlewares/uploadBanner');
+router.get('/', bannerController.getAllBanner);
+router.get('/:id', bannerController.getBannerById);
+router.post('/',checkLogin, checkRole(['admin']),uploadBanner.single('imageUrl'),bannerController.createBanner);
+router.put('/:id',checkLogin, checkRole(['admin']),   uploadBanner.single('imageUrl'),  bannerController.updateBanner);
+router.delete('/:id',checkLogin, checkRole(['admin', 'employee']), bannerController.deleteBanner);
+module.exports = router;

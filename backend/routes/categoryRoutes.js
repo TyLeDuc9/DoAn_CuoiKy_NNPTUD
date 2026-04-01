@@ -1,0 +1,10 @@
+const express = require('express')
+const router = express.Router()
+const {checkLogin, checkRole  } = require('../middlewares/authMiddleware')
+const categoryController = require('../controllers/categoryController')
+router.get('/all', categoryController.getAllCategory)
+router.get('/:id', categoryController.getCategoryById)
+router.post('/',checkLogin, checkRole (['admin']), categoryController.createCategory)
+router.put('/:id', checkLogin, checkRole(['admin']), categoryController.updateCategory)
+router.delete('/:id', checkLogin, checkRole(['admin']), categoryController.deleteCategory)
+module.exports = router

@@ -1,0 +1,10 @@
+const express = require('express')
+const router = express.Router()
+const {checkLogin, checkRole } = require('../middlewares/authMiddleware')
+const authorController = require('../controllers/authorController')
+router.get('/all', authorController.getAllAuthor)
+router.get('/:id', authorController.getAuthorById)
+router.post('/',checkLogin, checkRole(['admin', 'employee']), authorController.createAuthor)
+router.put('/:id',checkLogin, checkRole(['admin', 'employee']), authorController.updateAuthor)
+router.delete('/:id', checkLogin, checkRole(['admin']), authorController.deleteAuthor)
+module.exports = router
